@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial Survey</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 16px; }
+  .card { max-width: 480px; margin: 40px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  h1 { margin-top: 0; color: #1f3a68; }
+  label { display: block; margin-top: 16px; font-weight: bold; }
+  input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+  button { margin-top: 24px; width: 100%; padding: 12px; background: #1f3a68; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+  button:disabled { background: #999; }
+  #message { margin-top: 16px; text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Trial Survey</h1>
+  <form id="survey">
+    <label for="name">Name</label>
+    <input id="name" name="name" required>
+
+    <label for="dob">Date of birth</label>
+    <input id="dob" name="dob" type="date" required>
+
+    <label for="pob">Place of birth</label>
+    <input id="pob" name="pob" required>
+
+    <button type="submit" id="submit">Submit</button>
+  </form>
+  <div id="message"></div>
+</div>
+
+<script>
+  // Paste your Google Apps Script web app address between the quotes below.
+  const SCRIPT_URL = "PASTE_YOUR_SCRIPT_URL_HERE";
+
+  const form = document.getElementById("survey");
+  const message = document.getElementById("message");
+  const button = document.getElementById("submit");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (SCRIPT_URL.indexOf("PASTE") === 0) {
+      message.textContent = "The survey is not connected to a sheet yet.";
+      return;
+    }
+    button.disabled = true;
+    message.textContent = "Sending...";
+    fetch(SCRIPT_URL, { method: "POST", body: new FormData(form) })
+      .then(function () {
+        message.textContent = "Thank you! Your answers were saved.";
+        form.reset();
+      })
+      .catch(function () {
+        message.textContent = "Something went wrong. Please try again.";
+      })
+      .finally(function () { button.disabled = false; });
+  });
+</script>
+</body>
+</html>
