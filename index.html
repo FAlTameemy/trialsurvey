@@ -35,7 +35,7 @@
 
 <script>
   // Paste your Google Apps Script web app address between the quotes below.
-  const SCRIPT_URL = "PASTE_YOUR_SCRIPT_URL_HERE";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxipInbTVhd89zeBKIrE9nZx68T7LEIAkA-y0PvK2Fs2E5d7uiKqF8-ymbnuUHInU7j/exec";
 
   const form = document.getElementById("survey");
   const message = document.getElementById("message");
@@ -49,7 +49,7 @@
     }
     button.disabled = true;
     message.textContent = "Sending...";
-    fetch(SCRIPT_URL, { method: "POST", body: new FormData(form) })
+    fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: new FormData(form) })
       .then(function () {
         message.textContent = "Thank you! Your answers were saved.";
         form.reset();
